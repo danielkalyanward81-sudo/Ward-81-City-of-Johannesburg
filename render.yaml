@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ward81-pilot
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk: {name: ward81-data, mountPath: /data, sizeGB: 1}
+    envVars:
+      - {key: BASE_URL, sync: false}
+      - {key: PILOT_CODE, sync: false}
+      - {key: STAFF_PASSWORD, sync: false}
+      - {key: SECRET_KEY, generateValue: true}
